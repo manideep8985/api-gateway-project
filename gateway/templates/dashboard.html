@@ -1,0 +1,28 @@
+<html>
+<body>
+
+<h2>API Monitoring Dashboard</h2>
+
+<table border="1">
+<tr>
+    <th>Path</th>
+    <th>Status</th>
+    <th>Latency</th>
+</tr>
+
+{% if metrics %}
+    {% for item in metrics %}
+    <tr>
+        <td>{{ item["path"] }}</td>
+        <td>{{ item["status"] }}</td>
+        <td>{{ item["latency"] }}</td>
+    </tr>
+    {% endfor %}
+{% else %}
+<tr><td colspan="3">No data yet</td></tr>
+{% endif %}
+
+</table>
+
+</body>
+</html>
